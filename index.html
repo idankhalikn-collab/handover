@@ -1,0 +1,666 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Handover Kerja</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <style>
+      [v-cloak] {
+        display: none;
+      }
+      body {
+        background: #f0f3f5;
+      }
+      .btn {
+        min-height: 44px;
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>Aktifkan JavaScript.</noscript>
+    <div id="boot" class="p-4">
+      Memuat... Jika tidak berubah, cek koneksi internet lalu muat ulang.
+    </div>
+    <div
+      id="app"
+      v-cloak
+      class="container py-3"
+      style="max-width: 640px; padding-bottom: 90px !important"
+    >
+      <div
+        v-if="pesan"
+        class="alert alert-dark position-fixed top-0 start-0 end-0 m-2"
+        style="z-index: 9"
+        role="alert"
+      >
+        {{pesan}}
+      </div>
+
+      <form
+        v-if="!D"
+        class="card card-body shadow-sm mt-4"
+        @submit.prevent="masuk"
+      >
+        <h4>
+          {{mode === 'masuk' ? 'Handover Kerja' : 'Buat atau reset password'}}
+        </h4>
+        <input
+          v-model.trim="id"
+          class="form-control form-control-lg my-2"
+          placeholder="ID"
+          autocomplete="username"
+          required
+        />
+        <input
+          v-if="mode === 'atur'"
+          v-model.trim="otp"
+          class="form-control form-control-lg my-2"
+          placeholder="Kode 6 angka dari email"
+          inputmode="numeric"
+          required
+        />
+        <input
+          v-if="mode !== 'minta'"
+          v-model="pass"
+          :type="lihat ? 'text' : 'password'"
+          class="form-control form-control-lg my-2"
+          :placeholder="mode === 'atur' ? 'Password baru (min. 8 karakter)' : 'Password'"
+          required
+        />
+        <label v-if="mode !== 'minta'" class="form-check"
+          ><input type="checkbox" class="form-check-input" v-model="lihat" />
+          Tampilkan password</label
+        >
+        <label v-if="mode === 'masuk'" class="form-check"
+          ><input type="checkbox" class="form-check-input" v-model="ingat" />
+          Ingat saya (HP pribadi saja)</label
+        >
+        <button class="btn btn-primary btn-lg mt-2" :disabled="memuat">
+          {{memuat ? 'Memproses...' : {masuk: 'Masuk', minta: 'Kirim kode ke
+          email', atur: 'Simpan password'}[mode]}}
+        </button>
+        <button
+          type="button"
+          class="btn btn-link"
+          @click="mode = mode === 'masuk' ? 'minta' : 'masuk'"
+        >
+          {{mode === 'masuk' ? 'Pertama kali masuk atau lupa password?' :
+          'Kembali ke login'}}
+        </button>
+      </form>
+
+      <template v-else-if="!buat">
+        <div class="d-flex gap-2 align-items-center mb-2">
+          <b class="me-auto">Halo, {{D.me.nama}}</b>
+          <button
+            class="btn btn-outline-secondary btn-sm"
+            @click="muat"
+            :disabled="memuat"
+          >
+            {{memuat ? '...' : 'Segarkan'}}
+          </button>
+          <button class="btn btn-outline-danger btn-sm" @click="keluar">
+            Keluar
+          </button>
+        </div>
+        <button
+          v-if="!notif"
+          class="btn btn-warning w-100 mb-2"
+          @click="aktifNotif"
+        >
+          Aktifkan notifikasi
+        </button>
+        <div class="row row-cols-2 row-cols-sm-4 g-2 mb-2">
+          <div class="col" v-for="(t, k) in TAB">
+            <button
+              class="btn w-100"
+              :class="tab === k ? 'btn-dark' : 'btn-light border'"
+              @click="tab = k; O = null"
+            >
+              {{t[0]}}
+              <span
+                class="badge"
+                :class="k === 'telat' ? 'text-bg-danger' : 'text-bg-secondary'"
+                >{{D.tugas.filter(t[1]).length}}</span
+              >
+            </button>
+          </div>
+        </div>
+        <input
+          v-model="q"
+          class="form-control mb-2"
+          placeholder="Cari tugas atau nama"
+        />
+        <p v-if="!list.length" class="text-secondary text-center my-4">
+          Tidak ada tugas di sini.
+        </p>
+        <div
+          v-for="t in list"
+          :key="t.ID"
+          class="card shadow-sm mb-2 border-start border-4"
+          :class="'border-' + warna(t)"
+        >
+          <div class="card-body">
+            <div class="d-flex justify-content-between gap-2">
+              <b>{{t.Tugas}}</b
+              ><span
+                class="badge align-self-start"
+                :class="'text-bg-' + warna(t)"
+                >{{t.telat ? 'Terlambat' : t.Status}}</span
+              >
+            </div>
+            <div class="small text-secondary">
+              {{nama(t.Dari)}} ke {{nama(t.Kepada)}} ({{t.Jenis}}{{t.Prioritas
+              === 'Tinggi' ? ', penting' : ''}})
+            </div>
+            <div class="small">Batas {{t.Deadline}}</div>
+            <div class="progress my-2" style="height: 8px">
+              <div class="progress-bar" :style="{width: t.Progres + '%'}"></div>
+            </div>
+            <div v-if="t.Update" class="small text-secondary">
+              Update: {{t.Update}}
+            </div>
+            <div v-if="busy[t.ID]" class="mt-2">
+              <span class="spinner-border spinner-border-sm"></span>
+              Menyimpan...
+            </div>
+            <div v-else-if="O && O.id === t.ID" class="mt-2">
+              <div v-if="O.j === 'update'" class="btn-group w-100 mb-2">
+                <button
+                  v-for="p in [25,50,75,90]"
+                  class="btn"
+                  :class="O.p === p ? 'btn-dark' : 'btn-outline-dark'"
+                  @click="O.p = p"
+                >
+                  {{p}}%
+                </button>
+              </div>
+              <textarea
+                v-model="O.c"
+                class="form-control mb-2"
+                rows="2"
+                :placeholder="O.j === 'batal' ? 'Alasan (boleh kosong)' : 'Tulis catatan (wajib)'"
+              ></textarea>
+              <button class="btn btn-primary me-2" @click="kirim">
+                {{AKSI[O.j]}}</button
+              ><button class="btn btn-light" @click="O = null">
+                Tidak jadi
+              </button>
+            </div>
+            <div v-else class="d-flex flex-wrap gap-2 mt-2">
+              <button
+                v-for="(j, i) in tombol(t)"
+                class="btn flex-fill"
+                :class="i ? 'btn-outline-secondary' : 'btn-primary'"
+                @click="pilih(t.ID, j)"
+              >
+                {{AKSI[j]}}
+              </button>
+            </div>
+            <details class="mt-2" @toggle="$event.target.open && riwayat(t.ID)">
+              <summary class="small">Detail dan log</summary>
+              <div>{{t.Catatan}}</div>
+              <a
+                v-if="/^https?:/i.test(t.Link)"
+                :href="t.Link"
+                rel="noopener noreferrer"
+                >Buka file</a
+              >
+              <div v-else>{{t.Link}}</div>
+              <div
+                class="small text-secondary"
+                v-for="l in logs[t.ID] || ['Memuat...']"
+              >
+                {{l}}
+              </div>
+            </details>
+          </div>
+        </div>
+        <div class="fixed-bottom p-2 mx-auto" style="max-width: 640px">
+          <button
+            class="btn btn-primary btn-lg w-100 shadow"
+            @click="buat = true"
+          >
+            + Buat handover
+          </button>
+        </div>
+      </template>
+
+      <form v-else class="card card-body shadow-sm" @submit.prevent="simpan">
+        <button
+          type="button"
+          class="btn btn-link p-0 text-start"
+          @click="buat = false"
+        >
+          Kembali
+        </button>
+        <h5>Handover baru</h5>
+        <template v-if="D.me.boss"
+          ><label>Atas nama (kosongkan jika Anda)</label
+          ><select v-model="f.dari" class="form-select mb-2">
+            <option value="">Saya sendiri</option>
+            <option v-for="u in D.users" :value="u.email">{{u.nama}}</option>
+          </select></template
+        >
+        <label>Diserahkan ke</label
+        ><select v-model="f.kepada" class="form-select mb-2" required>
+          <option value="">Pilih nama</option>
+          <option v-for="u in D.users" :value="u.email">{{u.nama}}</option>
+        </select>
+        <label>Alasan</label
+        ><select v-model="f.jenis" class="form-select mb-2">
+          <option>Shift change</option>
+          <option>Daily</option>
+          <option>Sakit</option>
+          <option>Cuti</option>
+          <option>Lainnya</option>
+        </select>
+        <div class="alert alert-warning py-2">
+          Jangan tulis data rahasia (password, data pribadi, harga, data
+          keuangan).
+        </div>
+        <label>Tugas (satu baris satu tugas)</label
+        ><textarea
+          v-model="f.tugas"
+          class="form-control mb-2"
+          rows="4"
+          required
+        ></textarea>
+        <label>Selesai paling lambat</label>
+        <div class="btn-group mb-1">
+          <button
+            type="button"
+            class="btn btn-outline-secondary"
+            v-for="x in [[8,'8 jam lagi'],[24,'Besok'],[72,'3 hari']]"
+            @click="dl(x[0])"
+          >
+            {{x[1]}}
+          </button>
+        </div>
+        <input
+          v-model="f.deadline"
+          type="datetime-local"
+          class="form-control mb-2"
+          required
+        />
+        <details class="mb-2">
+          <summary>Catatan, link, prioritas</summary>
+          <textarea
+            v-model="f.catatan"
+            class="form-control my-2"
+            placeholder="Catatan penting"
+          ></textarea>
+          <input
+            v-model="f.link"
+            class="form-control mb-2"
+            placeholder="Link file"
+          />
+          <select v-model="f.prioritas" class="form-select">
+            <option>Normal</option>
+            <option>Tinggi</option>
+            <option>Rendah</option>
+          </select>
+        </details>
+        <button class="btn btn-primary btn-lg" :disabled="mengirim">
+          {{mengirim ? 'Mengirim...' : 'Kirim handover'}}
+        </button>
+      </form>
+    </div>
+    <script
+      src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"
+      integrity="sha384-W/1Fp/LgAYO/oTn9Gs+PbeWuMuq1eQCnUMPCeg8POmMYchhzxctjEqtbiCIxDOON"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/firebase@11.1.0/firebase-app-compat.js"
+      integrity="sha384-50IBx5WJMHP1z9DEgWvdepH23o2j+KZuzJ4+lT7To+1/1JS08Uli/fspBkP+Qv2v"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/firebase@11.1.0/firebase-messaging-compat.js"
+      integrity="sha384-xQDl7X+wp2BkVPvqI057MKDsvhXzJa0VGdxB41JZaaykCxVRpxMlrkoj11QLdH72"
+      crossorigin="anonymous"
+    ></script>
+    <script>
+      // ISI TIGA NILAI INI (bukan rahasia)
+      const API =
+        "https://script.google.com/macros/s/AKfycbwxon6O9SsIoIzWHPGrjldQbw3W7IdQRvIxloCAWev7T9PJgBGqDwaKKcqMF0BrPrw/exec";
+      const FIREBASE = {
+        apiKey: "AIzaSyDB3IpK3Lsty_N0crrsUkLysWnObK5EE5I",
+        projectId: "taks-delegation",
+        messagingSenderId: "42353605031",
+        appId: "1:42353605031:web:d4287e895c44bb127ede82",
+      };
+      const VAPID =
+        "BDSdsn8Ynq-ruNGpCTxZq0LFlRabQ4YU_91sVh9_TInS-AEFFLQIh4-U1ymIN6C18YYaNkydWrGCjRoJnbtmfl4";
+
+      // Pengganti google.script.run untuk halaman di GitHub
+      const google = {
+        script: {
+          get run() {
+            let ok = () => {},
+              gagal = () => {};
+            const p = new Proxy(
+              {},
+              {
+                get(_, fn) {
+                  if (fn === "withSuccessHandler") return (f) => ((ok = f), p);
+                  if (fn === "withFailureHandler")
+                    return (f) => ((gagal = f), p);
+                  return (...args) =>
+                    fetch(API, {
+                      method: "POST",
+                      body: JSON.stringify({ fn: fn, args: args }),
+                    })
+                      .then((r) => r.json())
+                      .then((j) => {
+                        if (j.error) throw new Error(j.error);
+                        ok(j.data);
+                      })
+                      .catch((e) => gagal(e));
+                },
+              },
+            );
+            return p;
+          },
+        },
+      };
+      let PUSH = "";
+      const baca = (k) => {
+        try {
+          return JSON.parse(localStorage.getItem(k));
+        } catch (e) {
+          return null;
+        }
+      };
+      const tulis = (k, v) => {
+        try {
+          localStorage.setItem(k, JSON.stringify(v));
+        } catch (e) {}
+      };
+      const kosong = () => ({
+        dari: "",
+        kepada: "",
+        jenis: "Shift change",
+        tugas: "",
+        catatan: "",
+        link: "",
+        prioritas: "Normal",
+        deadline: "",
+      });
+      const buka = (t) => t.Status !== "Selesai" && t.Status !== "Batal";
+      Vue.createApp({
+        data() {
+          const s = baca("ho");
+          return {
+            notif: false,
+            token: s || "",
+            ingat: !!s,
+            id: "",
+            pass: "",
+            otp: "",
+            mode: "masuk",
+            lihat: false,
+            D: s ? baca("hod") : null,
+            tab: "saya",
+            q: "",
+            O: null,
+            busy: {},
+            logs: {},
+            buat: false,
+            f: kosong(),
+            pesan: "",
+            memuat: false,
+            mengirim: false,
+            AKSI: {
+              terima: "Terima",
+              kembalikan: "Kembalikan",
+              update: "Update progres",
+              selesai: "Sudah selesai",
+              verifikasi: "Setujui selesai",
+              tolak: "Minta perbaikan",
+              kirimulang: "Kirim ulang",
+              batal: "Batalkan",
+            },
+          };
+        },
+        computed: {
+          TAB() {
+            const me = this.D.me.email;
+            return {
+              saya: [
+                "Perlu saya",
+                (t) =>
+                  buka(t) &&
+                  (t.Kepada === me ||
+                    (t.Status === "Menunggu Verifikasi" && t.verif) ||
+                    (t.Status === "Dikembalikan" && t.Dari === me)),
+              ],
+              serah: ["Saya serahkan", (t) => buka(t) && t.Dari === me],
+              telat: ["Terlambat", (t) => t.telat],
+              semua: ["Semua", () => true],
+            };
+          },
+          list() {
+            const q = this.q.toLowerCase();
+            return this.D.tugas
+              .filter(this.TAB[this.tab][1])
+              .filter((t) =>
+                (t.Tugas + this.nama(t.Dari) + this.nama(t.Kepada))
+                  .toLowerCase()
+                  .includes(q),
+              );
+          },
+        },
+        mounted() {
+          if (baca("ho")) {
+            this.muat();
+            if (window.Notification && Notification.permission === "granted")
+              this.aktifNotif();
+          }
+        },
+        methods: {
+          async aktifNotif() {
+            try {
+              if (!window.Notification)
+                return this.toast(
+                  "iPhone: pasang dulu ke Layar Utama, lalu buka dari ikonnya.",
+                );
+              if ((await Notification.requestPermission()) !== "granted")
+                return this.toast(
+                  "Izin notifikasi ditolak. Ubah di pengaturan HP.",
+                );
+              const sw = await navigator.serviceWorker.register("sw.js");
+              await navigator.serviceWorker.ready;
+              if (!firebase.apps.length) firebase.initializeApp(FIREBASE);
+              PUSH = await firebase
+                .messaging()
+                .getToken({ vapidKey: VAPID, serviceWorkerRegistration: sw });
+              this.run("simpanPush", () => (this.notif = true), null, PUSH);
+            } catch (e) {
+              this.toast("Notifikasi gagal diaktifkan.");
+            }
+          },
+          toast(m) {
+            this.pesan = m;
+            clearTimeout(this.timer);
+            this.timer = setTimeout(() => (this.pesan = ""), 3500);
+          },
+          run(fn, ok, gagal, ...args) {
+            google.script.run
+              .withSuccessHandler(ok)
+              .withFailureHandler((e) => {
+                this.toast(e.message.replace("Error: ", ""));
+                if (gagal) gagal();
+                if (/Sesi habis/.test(e.message)) this.keluar();
+              })
+              [fn]({ token: this.token }, ...args);
+          },
+          terima(r) {
+            if (!this.token) return;
+            this.D = r;
+            if (this.ingat) {
+              tulis("ho", this.token);
+              tulis("hod", r);
+            }
+          },
+          muat() {
+            this.memuat = true;
+            this.run(
+              "data",
+              (r) => {
+                this.memuat = false;
+                this.terima(r);
+              },
+              () => (this.memuat = false),
+            );
+          },
+          masuk() {
+            this.memuat = true;
+            const gagal = (e) => {
+              this.memuat = false;
+              this.toast(e.message.replace("Error: ", ""));
+            };
+            const r = (ok) =>
+              google.script.run
+                .withSuccessHandler(ok)
+                .withFailureHandler(gagal);
+            if (this.mode === "minta")
+              r(() => {
+                this.memuat = false;
+                this.mode = "atur";
+                this.pass = "";
+                this.toast("Jika ID terdaftar, kode dikirim ke email.");
+              }).mintaKode(this.id);
+            else if (this.mode === "atur")
+              r(() => {
+                this.memuat = false;
+                this.mode = "masuk";
+                this.pass = this.otp = "";
+                this.toast("Password tersimpan, silakan masuk.");
+              }).setPassword(this.id, this.otp, this.pass);
+            else
+              r((t) => {
+                this.token = t;
+                this.pass = "";
+                this.muat();
+              }).login(this.id, this.pass);
+          },
+          keluar() {
+            if (this.token)
+              google.script.run.logout({ token: this.token }, PUSH);
+            this.notif = false;
+            try {
+              localStorage.clear();
+            } catch (e) {}
+            this.D = null;
+            this.token = "";
+            this.pass = "";
+            this.memuat = false;
+            this.logs = {};
+            this.O = null;
+            this.buat = false;
+            this.f = kosong();
+          },
+          nama(e) {
+            const u = this.D.users.find((u) => u.email === e);
+            return u ? u.nama : e;
+          },
+          warna(t) {
+            return t.telat
+              ? "danger"
+              : t.Status === "Selesai"
+                ? "success"
+                : t.Status === "Batal"
+                  ? "secondary"
+                  : t.Status === "Dikerjakan"
+                    ? "primary"
+                    : "warning";
+          },
+          tombol(t) {
+            const pic = t.Kepada === this.D.me.email,
+              own = this.D.me.boss || t.Dari === this.D.me.email;
+            if (t.Status === "Menunggu Diterima")
+              return [
+                ...(pic ? ["terima", "kembalikan"] : []),
+                ...(own ? ["batal"] : []),
+              ];
+            if (t.Status === "Dikerjakan")
+              return pic ? ["update", "selesai"] : [];
+            if (t.Status === "Menunggu Verifikasi")
+              return t.verif ? ["verifikasi", "tolak"] : [];
+            return t.Status === "Dikembalikan" && own
+              ? ["kirimulang", "batal"]
+              : [];
+          },
+          pilih(id, j) {
+            this.O = { id: id, j: j, p: 50, c: "" };
+            if (["terima", "verifikasi", "kirimulang"].includes(j))
+              this.kirim();
+          },
+          kirim() {
+            const x = this.O;
+            if (
+              ["kembalikan", "update", "selesai", "tolak"].includes(x.j) &&
+              !x.c.trim()
+            )
+              return this.toast("Catatan wajib diisi.");
+            this.busy[x.id] = true;
+            this.O = null;
+            this.run(
+              "aksi",
+              (r) => {
+                delete this.busy[x.id];
+                delete this.logs[x.id];
+                this.terima(r);
+                this.toast("Tersimpan");
+              },
+              () => {
+                delete this.busy[x.id];
+                this.muat();
+              },
+              x.id,
+              x.j,
+              x.c,
+              x.p,
+            );
+          },
+          riwayat(id) {
+            this.run("riwayat", (r) => (this.logs[id] = r), null, id);
+          },
+          dl(jam) {
+            const d = new Date(Date.now() + jam * 36e5);
+            this.f.deadline = new Date(d - d.getTimezoneOffset() * 6e4)
+              .toISOString()
+              .slice(0, 16);
+          },
+          simpan() {
+            this.mengirim = true;
+            this.run(
+              "buat",
+              (r) => {
+                this.mengirim = false;
+                this.f = kosong();
+                this.buat = false;
+                this.tab = "serah";
+                this.terima(r);
+                this.toast("Handover terkirim");
+              },
+              () => (this.mengirim = false),
+              { ...this.f },
+            );
+          },
+        },
+      }).mount("#app");
+      document.getElementById("boot").remove();
+    </script>
+  </body>
+</html>
