@@ -1,665 +1,209 @@
-<!doctype html>
-<html>
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Handover Kerja</title>
-    <link rel="manifest" href="manifest.json" />
-    <link rel="apple-touch-icon" href="icon-192.png" />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
-      crossorigin="anonymous"
-    />
-    <style>
-      [v-cloak] {
-        display: none;
-      }
-      body {
-        background: #f0f3f5;
-      }
-      .btn {
-        min-height: 44px;
-      }
-    </style>
-  </head>
-  <body>
-    <noscript>Aktifkan JavaScript.</noscript>
-    <div id="boot" class="p-4">
-      Memuat... Jika tidak berubah, cek koneksi internet lalu muat ulang.
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handover Kerja</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.card{border-radius:1rem;--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1));padding:1rem;--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.btn{min-height:44px;border-radius:.75rem;padding:.5rem 1rem;font-weight:600}.btn:disabled{opacity:.5}.pri{--tw-bg-opacity:1;background-color:rgb(15 118 110/var(--tw-bg-opacity,1));--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.sec{border-width:1px;--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1));--tw-bg-opacity:1;--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.inp,.sec{background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.inp{width:100%;border-radius:.75rem;border-width:1px;--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1));--tw-bg-opacity:1;padding:.75rem}.fixed{position:fixed}.inset-x-3{left:.75rem;right:.75rem}.bottom-3{bottom:.75rem}.top-3{top:.75rem}.z-20{z-index:20}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mr-2{margin-right:.5rem}.mr-auto{margin-right:auto}.mt-10{margin-top:2.5rem}.mt-2{margin-top:.5rem}.block{display:block}.flex{display:flex}.grid{display:grid}.h-2{height:.5rem}.h-fit{height:-moz-fit-content;height:fit-content}.max-h-48{max-height:12rem}.w-full{width:100%}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.items-center{align-items:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-2{gap:.5rem}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.overflow-auto{overflow:auto}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-green-100{--tw-bg-opacity:1;background-color:rgb(220 252 231/var(--tw-bg-opacity,1))}.bg-red-100{--tw-bg-opacity:1;background-color:rgb(254 226 226/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-teal-100{--tw-bg-opacity:1;background-color:rgb(204 251 241/var(--tw-bg-opacity,1))}.bg-teal-600{--tw-bg-opacity:1;background-color:rgb(13 148 136/var(--tw-bg-opacity,1))}.bg-teal-700{--tw-bg-opacity:1;background-color:rgb(15 118 110/var(--tw-bg-opacity,1))}.bg-teal-800{--tw-bg-opacity:1;background-color:rgb(17 94 89/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.px-2{padding-left:.5rem;padding-right:.5rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-24{padding-bottom:6rem}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-semibold{font-weight:600}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-green-700{--tw-text-opacity:1;color:rgb(21 128 61/var(--tw-text-opacity,1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38/var(--tw-text-opacity,1))}.text-red-700{--tw-text-opacity:1;color:rgb(185 28 28/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-teal-700{--tw-text-opacity:1;color:rgb(15 118 110/var(--tw-text-opacity,1))}.text-teal-800{--tw-text-opacity:1;color:rgb(17 94 89/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}[v-cloak]{display:none}@media (min-width:640px){.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}</style></head>
+<body class="bg-slate-100 text-slate-900">
+<div id="boot" class="p-6">Memuat...</div>
+<div id="app" v-cloak class="mx-auto max-w-xl p-3 pb-24">
+<div v-if="pesan" role="alert" class="fixed inset-x-3 top-3 z-20 rounded-xl bg-slate-900 p-3 text-white shadow-lg">{{pesan}}</div>
+
+<form v-if="!D" class="card mt-10 space-y-3" @submit.prevent="masuk">
+  <h1 class="text-2xl font-bold text-teal-700">Handover Kerja</h1>
+  <input v-model.trim="id" class="inp" placeholder="ID" autocomplete="username" required>
+  <input v-if="mode === 'atur'" v-model.trim="otp" class="inp" placeholder="Kode 6 angka dari email" inputmode="numeric" required>
+  <input v-if="mode !== 'minta'" v-model="pass" :type="lihat ? 'text' : 'password'" class="inp" :placeholder="mode === 'atur' ? 'Password baru (min. 8)' : 'Password'" required>
+  <label v-if="mode !== 'minta'" class="block"><input type="checkbox" v-model="lihat"> Tampilkan password</label>
+  <label v-if="mode === 'masuk'" class="block"><input type="checkbox" v-model="ingat"> Ingat saya (HP pribadi)</label>
+  <button class="btn pri w-full" :disabled="memuat">{{memuat ? 'Memproses...' : JUDUL[mode]}}</button>
+  <button type="button" class="w-full text-teal-700 underline" @click="mode = mode === 'masuk' ? 'minta' : 'masuk'">{{mode === 'masuk' ? 'Pertama kali / lupa password' : 'Kembali ke login'}}</button>
+</form>
+
+<template v-else-if="!buat">
+  <header class="mb-3 flex items-center gap-2 rounded-2xl bg-teal-700 p-4 text-white">
+    <div class="mr-auto"><b class="text-lg">{{D.me.nama}}</b><div class="text-sm">{{D.me.boss ? 'Manager/Admin: melihat semua' : 'Staf'}}</div></div>
+    <button class="btn bg-teal-800" @click="muat">{{memuat ? '...' : 'Segarkan'}}</button>
+    <button class="btn bg-teal-800" @click="keluar">Keluar</button>
+  </header>
+  <button v-if="!notif" class="btn mb-2 w-full bg-amber-400" @click="aktifNotif">Aktifkan notifikasi</button>
+  <details class="card mb-3"><summary class="font-semibold">Panduan pasang dan notifikasi</summary>
+    <button v-if="pasang" class="btn pri mt-2 w-full" @click="install">Pasang aplikasi</button>
+    <p class="mt-2"><b>Android (Chrome):</b> menu titik tiga, pilih Instal aplikasi.</p>
+    <p><b>iPhone (Safari, iOS 16.4+):</b> Bagikan, pilih Tambah ke Layar Utama.</p>
+    <p>Buka dari ikonnya, login dengan Ingat saya, tekan Aktifkan notifikasi lalu Izinkan. Jangan tekan Keluar di HP pribadi.</p>
+    <p>Jika tidak bunyi: izinkan notifikasi di pengaturan HP dan matikan penghemat baterai.</p>
+  </details>
+  <div class="mb-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+    <button v-for="(t, k) in TAB" class="rounded-xl p-2 shadow-sm" :class="tab === k ? 'bg-slate-900 text-white' : 'bg-white'" @click="tab = k; O = null"><b class="block text-2xl">{{D.tugas.filter(t[1]).length}}</b>{{t[0]}}</button>
+  </div>
+  <input v-model="q" class="inp mb-3" placeholder="Cari tugas atau nama">
+  <p v-if="!list.length" class="py-8 text-center text-slate-500">Tidak ada tugas di sini.</p>
+  <article v-for="t in list" :key="t.ID" class="card mb-3 space-y-2">
+    <div class="flex justify-between gap-2"><b>{{t.Tugas}}</b><span class="h-fit shrink-0 rounded-full px-2 py-1 text-xs font-semibold" :class="warna(t)">{{t.telat ? 'Terlambat' : t.Status}}</span></div>
+    <div class="text-sm text-slate-500">{{nama(t.Dari)}} ke <b>{{nama(t.Kepada)}}</b>, {{t.Jenis}}, prioritas {{t.Prioritas}}<br>Deadline {{t.Deadline}}</div>
+    <div class="h-2 rounded bg-slate-200"><div class="h-2 rounded bg-teal-600" :style="{width: t.Progres + '%'}"></div></div>
+    <div v-if="t.Update" class="text-sm">Update: {{t.Update}}</div>
+    <div v-if="busy[t.ID]">Menyimpan...</div>
+    <div v-else-if="O && O.id === t.ID" class="space-y-2">
+      <div v-if="O.j === 'update'" class="grid grid-cols-4 gap-2"><button v-for="p in [25,50,75,90]" class="btn" :class="O.p === p ? 'pri' : 'sec'" @click="O.p = p">{{p}}%</button></div>
+      <textarea v-model="O.c" class="inp" placeholder="Catatan"></textarea>
+      <button class="btn pri mr-2" @click="kirim">{{AKSI[O.j]}}</button><button class="btn sec" @click="O = null">Tidak jadi</button>
     </div>
-    <div
-      id="app"
-      v-cloak
-      class="container py-3"
-      style="max-width: 640px; padding-bottom: 90px !important"
-    >
-      <div
-        v-if="pesan"
-        class="alert alert-dark position-fixed top-0 start-0 end-0 m-2"
-        style="z-index: 9"
-        role="alert"
-      >
-        {{pesan}}
-      </div>
+    <div v-else class="flex gap-2"><button v-for="(j, i) in tombol(t)" class="btn flex-1" :class="i ? 'sec' : 'pri'" @click="pilih(t.ID, j)">{{AKSI[j]}}</button></div>
+    <details @toggle="$event.target.open && riwayat(t.ID)"><summary class="text-sm text-teal-700">Detail dan log</summary>
+      <p>{{t.Catatan}}</p><a v-if="/^https?:/i.test(t.Link)" :href="t.Link" target="_blank" rel="noopener noreferrer" class="underline">Buka file</a>
+      <div v-for="l in logs[t.ID] || ['Memuat...']" class="text-xs text-slate-500">{{l}}</div>
+    </details>
+  </article>
+  <button class="btn pri fixed inset-x-3 bottom-3 mx-auto max-w-xl shadow-xl" @click="buat = true">+ Buat handover</button>
+</template>
 
-      <form
-        v-if="!D"
-        class="card card-body shadow-sm mt-4"
-        @submit.prevent="masuk"
-      >
-        <h4>
-          {{mode === 'masuk' ? 'Handover Kerja' : 'Buat atau reset password'}}
-        </h4>
-        <input
-          v-model.trim="id"
-          class="form-control form-control-lg my-2"
-          placeholder="ID"
-          autocomplete="username"
-          required
-        />
-        <input
-          v-if="mode === 'atur'"
-          v-model.trim="otp"
-          class="form-control form-control-lg my-2"
-          placeholder="Kode 6 angka dari email"
-          inputmode="numeric"
-          required
-        />
-        <input
-          v-if="mode !== 'minta'"
-          v-model="pass"
-          :type="lihat ? 'text' : 'password'"
-          class="form-control form-control-lg my-2"
-          :placeholder="mode === 'atur' ? 'Password baru (min. 8 karakter)' : 'Password'"
-          required
-        />
-        <label v-if="mode !== 'minta'" class="form-check"
-          ><input type="checkbox" class="form-check-input" v-model="lihat" />
-          Tampilkan password</label
-        >
-        <label v-if="mode === 'masuk'" class="form-check"
-          ><input type="checkbox" class="form-check-input" v-model="ingat" />
-          Ingat saya (HP pribadi saja)</label
-        >
-        <button class="btn btn-primary btn-lg mt-2" :disabled="memuat">
-          {{memuat ? 'Memproses...' : {masuk: 'Masuk', minta: 'Kirim kode ke email', atur: 'Simpan password'}[mode]}}
-        </button>
-        <button
-          type="button"
-          class="btn btn-link"
-          @click="mode = mode === 'masuk' ? 'minta' : 'masuk'"
-        >
-          {{mode === 'masuk' ? 'Pertama kali masuk atau lupa password?' :
-          'Kembali ke login'}}
-        </button>
-      </form>
-
-      <template v-else-if="!buat">
-        <div class="d-flex gap-2 align-items-center mb-2">
-          <b class="me-auto">Halo, {{D.me.nama}}</b>
-          <button
-            class="btn btn-outline-secondary btn-sm"
-            @click="muat"
-            :disabled="memuat"
-          >
-            {{memuat ? '...' : 'Segarkan'}}
-          </button>
-          <button class="btn btn-outline-danger btn-sm" @click="keluar">
-            Keluar
-          </button>
-        </div>
-        <button
-          v-if="!notif"
-          class="btn btn-warning w-100 mb-2"
-          @click="aktifNotif"
-        >
-          Aktifkan notifikasi
-        </button>
-        <div class="row row-cols-2 row-cols-sm-4 g-2 mb-2">
-          <div class="col" v-for="(t, k) in TAB">
-            <button
-              class="btn w-100"
-              :class="tab === k ? 'btn-dark' : 'btn-light border'"
-              @click="tab = k; O = null"
-            >
-              {{t[0]}}
-              <span
-                class="badge"
-                :class="k === 'telat' ? 'text-bg-danger' : 'text-bg-secondary'"
-                >{{D.tugas.filter(t[1]).length}}</span
-              >
-            </button>
-          </div>
-        </div>
-        <input
-          v-model="q"
-          class="form-control mb-2"
-          placeholder="Cari tugas atau nama"
-        />
-        <p v-if="!list.length" class="text-secondary text-center my-4">
-          Tidak ada tugas di sini.
-        </p>
-        <div
-          v-for="t in list"
-          :key="t.ID"
-          class="card shadow-sm mb-2 border-start border-4"
-          :class="'border-' + warna(t)"
-        >
-          <div class="card-body">
-            <div class="d-flex justify-content-between gap-2">
-              <b>{{t.Tugas}}</b
-              ><span
-                class="badge align-self-start"
-                :class="'text-bg-' + warna(t)"
-                >{{t.telat ? 'Terlambat' : t.Status}}</span
-              >
-            </div>
-            <div class="small text-secondary">
-              {{nama(t.Dari)}} ke {{nama(t.Kepada)}} ({{t.Jenis}}{{t.Prioritas
-              === 'Tinggi' ? ', penting' : ''}})
-            </div>
-            <div class="small">Batas {{t.Deadline}}</div>
-            <div class="progress my-2" style="height: 8px">
-              <div class="progress-bar" :style="{width: t.Progres + '%'}"></div>
-            </div>
-            <div v-if="t.Update" class="small text-secondary">
-              Update: {{t.Update}}
-            </div>
-            <div v-if="busy[t.ID]" class="mt-2">
-              <span class="spinner-border spinner-border-sm"></span>
-              Menyimpan...
-            </div>
-            <div v-else-if="O && O.id === t.ID" class="mt-2">
-              <div v-if="O.j === 'update'" class="btn-group w-100 mb-2">
-                <button
-                  v-for="p in [25,50,75,90]"
-                  class="btn"
-                  :class="O.p === p ? 'btn-dark' : 'btn-outline-dark'"
-                  @click="O.p = p"
-                >
-                  {{p}}%
-                </button>
-              </div>
-              <textarea
-                v-model="O.c"
-                class="form-control mb-2"
-                rows="2"
-                :placeholder="O.j === 'batal' ? 'Alasan (boleh kosong)' : 'Tulis catatan (wajib)'"
-              ></textarea>
-              <button class="btn btn-primary me-2" @click="kirim">
-                {{AKSI[O.j]}}</button
-              ><button class="btn btn-light" @click="O = null">
-                Tidak jadi
-              </button>
-            </div>
-            <div v-else class="d-flex flex-wrap gap-2 mt-2">
-              <button
-                v-for="(j, i) in tombol(t)"
-                class="btn flex-fill"
-                :class="i ? 'btn-outline-secondary' : 'btn-primary'"
-                @click="pilih(t.ID, j)"
-              >
-                {{AKSI[j]}}
-              </button>
-            </div>
-            <details class="mt-2" @toggle="$event.target.open && riwayat(t.ID)">
-              <summary class="small">Detail dan log</summary>
-              <div>{{t.Catatan}}</div>
-              <a
-                v-if="/^https?:/i.test(t.Link)"
-                :href="t.Link"
-                rel="noopener noreferrer"
-                >Buka file</a
-              >
-              <div v-else>{{t.Link}}</div>
-              <div
-                class="small text-secondary"
-                v-for="l in logs[t.ID] || ['Memuat...']"
-              >
-                {{l}}
-              </div>
-            </details>
-          </div>
-        </div>
-        <div class="fixed-bottom p-2 mx-auto" style="max-width: 640px">
-          <button
-            class="btn btn-primary btn-lg w-100 shadow"
-            @click="buat = true"
-          >
-            + Buat handover
-          </button>
-        </div>
-      </template>
-
-      <form v-else class="card card-body shadow-sm" @submit.prevent="simpan">
-        <button
-          type="button"
-          class="btn btn-link p-0 text-start"
-          @click="buat = false"
-        >
-          Kembali
-        </button>
-        <h5>Handover baru</h5>
-        <template v-if="D.me.boss"
-          ><label>Atas nama (kosongkan jika Anda)</label
-          ><select v-model="f.dari" class="form-select mb-2">
-            <option value="">Saya sendiri</option>
-            <option v-for="u in D.users" :value="u.email">{{u.nama}}</option>
-          </select></template
-        >
-        <label>Diserahkan ke</label
-        ><select v-model="f.kepada" class="form-select mb-2" required>
-          <option value="">Pilih nama</option>
-          <option v-for="u in D.users" :value="u.email">{{u.nama}}</option>
-        </select>
-        <label>Alasan</label
-        ><select v-model="f.jenis" class="form-select mb-2">
-          <option>Shift change</option>
-          <option>Daily</option>
-          <option>Sakit</option>
-          <option>Cuti</option>
-          <option>Lainnya</option>
-        </select>
-        <div class="alert alert-warning py-2">
-          Jangan tulis data rahasia (password, data pribadi, harga, data
-          keuangan).
-        </div>
-        <label>Tugas (satu baris satu tugas)</label
-        ><textarea
-          v-model="f.tugas"
-          class="form-control mb-2"
-          rows="4"
-          required
-        ></textarea>
-        <label>Selesai paling lambat</label>
-        <div class="btn-group mb-1">
-          <button
-            type="button"
-            class="btn btn-outline-secondary"
-            v-for="x in [[8,'8 jam lagi'],[24,'Besok'],[72,'3 hari']]"
-            @click="dl(x[0])"
-          >
-            {{x[1]}}
-          </button>
-        </div>
-        <input
-          v-model="f.deadline"
-          type="datetime-local"
-          class="form-control mb-2"
-          required
-        />
-        <details class="mb-2">
-          <summary>Catatan, link, prioritas</summary>
-          <textarea
-            v-model="f.catatan"
-            class="form-control my-2"
-            placeholder="Catatan penting"
-          ></textarea>
-          <input
-            v-model="f.link"
-            class="form-control mb-2"
-            placeholder="Link file"
-          />
-          <select v-model="f.prioritas" class="form-select">
-            <option>Normal</option>
-            <option>Tinggi</option>
-            <option>Rendah</option>
-          </select>
-        </details>
-        <button class="btn btn-primary btn-lg" :disabled="mengirim">
-          {{mengirim ? 'Mengirim...' : 'Kirim handover'}}
-        </button>
-      </form>
-    </div>
-    <script
+<form v-else class="card space-y-3" @submit.prevent="simpan" @input="mirips = []">
+  <button type="button" class="text-teal-700 underline" @click="buat = false">Kembali</button>
+  <h2 class="text-xl font-bold">Handover baru</h2>
+  <label v-if="D.me.boss" class="block">Dari<select v-model="f.dari" class="inp" @change="f.kepada = []"><option value="">Saya sendiri</option><option v-for="u in D.users" :value="u.email">{{u.nama}}</option></select></label>
+  <fieldset><legend class="mb-1">Delegasi ke ({{f.kepada.length}} orang)</legend>
+    <button type="button" class="btn sec mb-2" @click="semua">{{f.kepada.length === calon.length ? 'Kosongkan' : 'Pilih semua'}}</button>
+    <div class="grid max-h-48 grid-cols-2 gap-1 overflow-auto"><label v-for="u in calon" :key="u.email" class="rounded-lg border p-2"><input type="checkbox" v-model="f.kepada" :value="u.email" @change="mirips = []"> {{u.nama}}</label></div>
+    <p v-if="f.kepada.length > 1" class="text-sm text-slate-500">Tiap orang mendapat salinan tugas sendiri.</p>
+  </fieldset>
+  <label class="block">Alasan<select v-model="f.jenis" class="inp"><option>Shift change</option><option>Daily</option><option>Sakit</option><option>Cuti</option><option>Lainnya</option></select></label>
+  <p class="rounded-lg bg-amber-100 p-2 text-sm">Jangan tulis data rahasia.</p>
+  <div v-for="(x, i) in f.items" class="space-y-2 rounded-xl border p-3">
+    <div class="flex justify-between"><b>Tugas {{i + 1}}</b><button v-if="f.items.length > 1" type="button" class="text-red-600" @click="f.items.splice(i, 1)">Hapus</button></div>
+    <input v-model="x.tugas" class="inp" placeholder="Uraian tugas" required>
+    <label class="block text-sm">Deadline<input v-model="x.deadline" type="datetime-local" :min="kini" class="inp" required></label>
+  </div>
+  <button type="button" class="btn sec w-full" @click="tambah">+ Tambah tugas</button>
+  <textarea v-model="f.catatan" class="inp" placeholder="Catatan (opsional)"></textarea>
+  <input v-model="f.link" class="inp" placeholder="Link file (opsional)">
+  <label class="block">Prioritas<select v-model="f.prioritas" class="inp"><option>Normal</option><option>Tinggi</option><option>Rendah</option></select></label>
+  <div v-if="mirips.length" class="rounded-lg bg-amber-100 p-3 text-sm"><b>Ada tugas yang mirip:</b><div v-for="m in mirips">{{m}}</div></div>
+  <button class="btn pri w-full" :disabled="mengirim">{{mengirim ? 'Memproses...' : mirips.length ? 'Tetap kirim' : 'Kirim handover'}}</button>
+</form>
+</div>
+<script
       src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"
       integrity="sha384-W/1Fp/LgAYO/oTn9Gs+PbeWuMuq1eQCnUMPCeg8POmMYchhzxctjEqtbiCIxDOON"
       crossorigin="anonymous"
     ></script>
-    <script
+<script
       src="https://cdn.jsdelivr.net/npm/firebase@11.1.0/firebase-app-compat.js"
       integrity="sha384-50IBx5WJMHP1z9DEgWvdepH23o2j+KZuzJ4+lT7To+1/1JS08Uli/fspBkP+Qv2v"
       crossorigin="anonymous"
     ></script>
-    <script
+<script
       src="https://cdn.jsdelivr.net/npm/firebase@11.1.0/firebase-messaging-compat.js"
       integrity="sha384-xQDl7X+wp2BkVPvqI057MKDsvhXzJa0VGdxB41JZaaykCxVRpxMlrkoj11QLdH72"
       crossorigin="anonymous"
     ></script>
-    <script>
-      // ISI TIGA NILAI INI (bukan rahasia)
-      const API =
+<script>
+const API =
         "https://script.google.com/macros/s/AKfycbwxon6O9SsIoIzWHPGrjldQbw3W7IdQRvIxloCAWev7T9PJgBGqDwaKKcqMF0BrPrw/exec";
-      const FIREBASE = {
+const FIREBASE = {
         apiKey: "AIzaSyDB3IpK3Lsty_N0crrsUkLysWnObK5EE5I",
         projectId: "taks-delegation",
         messagingSenderId: "42353605031",
         appId: "1:42353605031:web:d4287e895c44bb127ede82",
       };
-      const VAPID =
+const VAPID =
         "BDSdsn8Ynq-ruNGpCTxZq0LFlRabQ4YU_91sVh9_TInS-AEFFLQIh4-U1ymIN6C18YYaNkydWrGCjRoJnbtmfl4";
-
-      // Pengganti google.script.run untuk halaman di GitHub
-      const google = {
-        script: {
-          get run() {
-            let ok = () => {},
-              gagal = () => {};
-            const p = new Proxy(
-              {},
-              {
-                get(_, fn) {
-                  if (fn === "withSuccessHandler") return (f) => ((ok = f), p);
-                  if (fn === "withFailureHandler")
-                    return (f) => ((gagal = f), p);
-                  return (...args) =>
-                    fetch(API, {
-                      method: "POST",
-                      body: JSON.stringify({ fn: fn, args: args }),
-                    })
-                      .then((r) => r.json())
-                      .then((j) => {
-                        if (j.error) throw new Error(j.error);
-                        ok(j.data);
-                      })
-                      .catch((e) => gagal(e));
-                },
-              },
-            );
-            return p;
-          },
-        },
+let PUSH = '', PROMPT = null;
+const google = { script: { get run() {
+  let ok = () => {}, gagal = () => {};
+  const p = new Proxy({}, { get(_, fn) {
+    if (fn === 'withSuccessHandler') return f => (ok = f, p);
+    if (fn === 'withFailureHandler') return f => (gagal = f, p);
+    return (...args) => fetch(API, { method: 'POST', body: JSON.stringify({ fn, args }) }).then(r => r.json()).then(j => { if (j.error) throw new Error(j.error); ok(j.data); }).catch(e => gagal(e));
+  } });
+  return p;
+} } };
+const baca = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+const tulis = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const lokal = d => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
+const kosong = () => ({ dari: '', kepada: [], jenis: 'Shift change', items: [{ tugas: '', deadline: '' }], catatan: '', link: '', prioritas: 'Normal' });
+const buka = t => t.Status !== 'Selesai' && t.Status !== 'Batal';
+const vm = Vue.createApp({
+  data() {
+    const s = baca('ho');
+    return { token: s || '', ingat: !!s, D: s ? baca('hod') : null, id: '', pass: '', otp: '', mode: 'masuk', lihat: false, notif: false, pasang: false, tab: 'saya', q: '', O: null, busy: {}, logs: {}, buat: false, f: kosong(), mirips: [], pesan: '', memuat: false, mengirim: false, kini: lokal(new Date()),
+      JUDUL: { masuk: 'Masuk', minta: 'Kirim kode ke email', atur: 'Simpan password' },
+      AKSI: { terima: 'Terima', kembalikan: 'Kembalikan', update: 'Update progres', selesai: 'Sudah selesai', verifikasi: 'Setujui', tolak: 'Minta perbaikan', kirimulang: 'Kirim ulang', batal: 'Batalkan' } };
+  },
+  computed: {
+    TAB() {
+      const me = this.D.me.email;
+      return {
+        saya: ['Perlu saya', t => buka(t) && (t.Kepada === me || (t.Status === 'Menunggu Verifikasi' && t.verif) || (t.Status === 'Dikembalikan' && t.Dari === me))],
+        serah: ['Saya serahkan', t => buka(t) && t.Dari === me],
+        telat: ['Terlambat', t => t.telat],
+        semua: ['Semua', () => true]
       };
-      let PUSH = "";
-      const baca = (k) => {
-        try {
-          return JSON.parse(localStorage.getItem(k));
-        } catch (e) {
-          return null;
-        }
-      };
-      const tulis = (k, v) => {
-        try {
-          localStorage.setItem(k, JSON.stringify(v));
-        } catch (e) {}
-      };
-      const kosong = () => ({
-        dari: "",
-        kepada: "",
-        jenis: "Shift change",
-        tugas: "",
-        catatan: "",
-        link: "",
-        prioritas: "Normal",
-        deadline: "",
-      });
-      const buka = (t) => t.Status !== "Selesai" && t.Status !== "Batal";
-      Vue.createApp({
-        data() {
-          const s = baca("ho");
-          return {
-            notif: false,
-            token: s || "",
-            ingat: !!s,
-            id: "",
-            pass: "",
-            otp: "",
-            mode: "masuk",
-            lihat: false,
-            D: s ? baca("hod") : null,
-            tab: "saya",
-            q: "",
-            O: null,
-            busy: {},
-            logs: {},
-            buat: false,
-            f: kosong(),
-            pesan: "",
-            memuat: false,
-            mengirim: false,
-            AKSI: {
-              terima: "Terima",
-              kembalikan: "Kembalikan",
-              update: "Update progres",
-              selesai: "Sudah selesai",
-              verifikasi: "Setujui selesai",
-              tolak: "Minta perbaikan",
-              kirimulang: "Kirim ulang",
-              batal: "Batalkan",
-            },
-          };
-        },
-        computed: {
-          TAB() {
-            const me = this.D.me.email;
-            return {
-              saya: [
-                "Perlu saya",
-                (t) =>
-                  buka(t) &&
-                  (t.Kepada === me ||
-                    (t.Status === "Menunggu Verifikasi" && t.verif) ||
-                    (t.Status === "Dikembalikan" && t.Dari === me)),
-              ],
-              serah: ["Saya serahkan", (t) => buka(t) && t.Dari === me],
-              telat: ["Terlambat", (t) => t.telat],
-              semua: ["Semua", () => true],
-            };
-          },
-          list() {
-            const q = this.q.toLowerCase();
-            return this.D.tugas
-              .filter(this.TAB[this.tab][1])
-              .filter((t) =>
-                (t.Tugas + this.nama(t.Dari) + this.nama(t.Kepada))
-                  .toLowerCase()
-                  .includes(q),
-              );
-          },
-        },
-        mounted() {
-          if (baca("ho")) {
-            this.muat();
-            if (window.Notification && Notification.permission === "granted")
-              this.aktifNotif();
-          }
-        },
-        methods: {
-          async aktifNotif() {
-            try {
-              if (!window.Notification)
-                return this.toast(
-                  "iPhone: pasang dulu ke Layar Utama, lalu buka dari ikonnya.",
-                );
-              if ((await Notification.requestPermission()) !== "granted")
-                return this.toast(
-                  "Izin notifikasi ditolak. Ubah di pengaturan HP.",
-                );
-              const sw = await navigator.serviceWorker.register("sw.js");
-              await navigator.serviceWorker.ready;
-              if (!firebase.apps.length) firebase.initializeApp(FIREBASE);
-              PUSH = await firebase
-                .messaging()
-                .getToken({ vapidKey: VAPID, serviceWorkerRegistration: sw });
-              this.run("simpanPush", () => (this.notif = true), null, PUSH);
-            } catch (e) {
-              this.toast("Notifikasi gagal diaktifkan.");
-            }
-          },
-          toast(m) {
-            this.pesan = m;
-            clearTimeout(this.timer);
-            this.timer = setTimeout(() => (this.pesan = ""), 3500);
-          },
-          run(fn, ok, gagal, ...args) {
-            google.script.run
-              .withSuccessHandler(ok)
-              .withFailureHandler((e) => {
-                this.toast(e.message.replace("Error: ", ""));
-                if (gagal) gagal();
-                if (/Sesi habis/.test(e.message)) this.keluar();
-              })
-              [fn]({ token: this.token }, ...args);
-          },
-          terima(r) {
-            if (!this.token) return;
-            this.D = r;
-            if (this.ingat) {
-              tulis("ho", this.token);
-              tulis("hod", r);
-            }
-          },
-          muat() {
-            this.memuat = true;
-            this.run(
-              "data",
-              (r) => {
-                this.memuat = false;
-                this.terima(r);
-              },
-              () => (this.memuat = false),
-            );
-          },
-          masuk() {
-            this.memuat = true;
-            const gagal = (e) => {
-              this.memuat = false;
-              this.toast(e.message.replace("Error: ", ""));
-            };
-            const r = (ok) =>
-              google.script.run
-                .withSuccessHandler(ok)
-                .withFailureHandler(gagal);
-            if (this.mode === "minta")
-              r(() => {
-                this.memuat = false;
-                this.mode = "atur";
-                this.pass = "";
-                this.toast("Jika ID terdaftar, kode dikirim ke email.");
-              }).mintaKode(this.id);
-            else if (this.mode === "atur")
-              r(() => {
-                this.memuat = false;
-                this.mode = "masuk";
-                this.pass = this.otp = "";
-                this.toast("Password tersimpan, silakan masuk.");
-              }).setPassword(this.id, this.otp, this.pass);
-            else
-              r((t) => {
-                this.token = t;
-                this.pass = "";
-                this.muat();
-              }).login(this.id, this.pass);
-          },
-          keluar() {
-            if (this.token)
-              google.script.run.logout({ token: this.token }, PUSH);
-            this.notif = false;
-            try {
-              localStorage.clear();
-            } catch (e) {}
-            this.D = null;
-            this.token = "";
-            this.pass = "";
-            this.memuat = false;
-            this.logs = {};
-            this.O = null;
-            this.buat = false;
-            this.f = kosong();
-          },
-          nama(e) {
-            const u = this.D.users.find((u) => u.email === e);
-            return u ? u.nama : e;
-          },
-          warna(t) {
-            return t.telat
-              ? "danger"
-              : t.Status === "Selesai"
-                ? "success"
-                : t.Status === "Batal"
-                  ? "secondary"
-                  : t.Status === "Dikerjakan"
-                    ? "primary"
-                    : "warning";
-          },
-          tombol(t) {
-            const pic = t.Kepada === this.D.me.email,
-              own = this.D.me.boss || t.Dari === this.D.me.email;
-            if (t.Status === "Menunggu Diterima")
-              return [
-                ...(pic ? ["terima", "kembalikan"] : []),
-                ...(own ? ["batal"] : []),
-              ];
-            if (t.Status === "Dikerjakan")
-              return pic ? ["update", "selesai"] : [];
-            if (t.Status === "Menunggu Verifikasi")
-              return t.verif ? ["verifikasi", "tolak"] : [];
-            return t.Status === "Dikembalikan" && own
-              ? ["kirimulang", "batal"]
-              : [];
-          },
-          pilih(id, j) {
-            this.O = { id: id, j: j, p: 50, c: "" };
-            if (["terima", "verifikasi", "kirimulang"].includes(j))
-              this.kirim();
-          },
-          kirim() {
-            const x = this.O;
-            if (
-              ["kembalikan", "update", "selesai", "tolak"].includes(x.j) &&
-              !x.c.trim()
-            )
-              return this.toast("Catatan wajib diisi.");
-            this.busy[x.id] = true;
-            this.O = null;
-            this.run(
-              "aksi",
-              (r) => {
-                delete this.busy[x.id];
-                delete this.logs[x.id];
-                this.terima(r);
-                this.toast("Tersimpan");
-              },
-              () => {
-                delete this.busy[x.id];
-                this.muat();
-              },
-              x.id,
-              x.j,
-              x.c,
-              x.p,
-            );
-          },
-          riwayat(id) {
-            this.run("riwayat", (r) => (this.logs[id] = r), null, id);
-          },
-          dl(jam) {
-            const d = new Date(Date.now() + jam * 36e5);
-            this.f.deadline = new Date(d - d.getTimezoneOffset() * 6e4)
-              .toISOString()
-              .slice(0, 16);
-          },
-          simpan() {
-            this.mengirim = true;
-            this.run(
-              "buat",
-              (r) => {
-                this.mengirim = false;
-                this.f = kosong();
-                this.buat = false;
-                this.tab = "serah";
-                this.terima(r);
-                this.toast("Handover terkirim");
-              },
-              () => (this.mengirim = false),
-              { ...this.f },
-            );
-          },
-        },
-      }).mount("#app");
-      document.getElementById("boot").remove();
-    </script>
-  </body>
-</html>
+    },
+    list() { const q = this.q.toLowerCase(); return this.D.tugas.filter(this.TAB[this.tab][1]).filter(t => (t.Tugas + this.nama(t.Dari) + this.nama(t.Kepada)).toLowerCase().includes(q)); },
+    calon() { const dari = this.f.dari || this.D.me.email; return this.D.users.filter(u => u.email !== dari); }
+  },
+  mounted() { if (this.token) { this.muat(); if (window.Notification && Notification.permission === 'granted') this.aktifNotif(); } },
+  methods: {
+    toast(m) { this.pesan = m; clearTimeout(this.timer); this.timer = setTimeout(() => this.pesan = '', 4000); },
+    run(fn, ok, gagal, ...args) {
+      google.script.run.withSuccessHandler(ok).withFailureHandler(e => { this.toast(e.message); if (gagal) gagal(); if (/Sesi habis/.test(e.message)) this.keluar(); })[fn]({ token: this.token }, ...args);
+    },
+    terima(r) { if (!this.token) return; this.D = r; if (this.ingat) { tulis('ho', this.token); tulis('hod', r); } },
+    muat() { this.memuat = true; this.run('data', r => { this.memuat = false; this.terima(r); }, () => this.memuat = false); },
+    masuk() {
+      this.memuat = true;
+      const r = ok => google.script.run.withSuccessHandler(ok).withFailureHandler(e => { this.memuat = false; this.toast(e.message); });
+      if (this.mode === 'minta') r(() => { this.memuat = false; this.mode = 'atur'; this.pass = ''; this.toast('Jika ID terdaftar, kode dikirim ke email.'); }).mintaKode(this.id);
+      else if (this.mode === 'atur') r(() => { this.memuat = false; this.mode = 'masuk'; this.pass = this.otp = ''; this.toast('Password tersimpan, silakan masuk.'); }).setPassword(this.id, this.otp, this.pass);
+      else r(t => { this.token = t; this.pass = ''; this.muat(); }).login(this.id, this.pass);
+    },
+    keluar() { if (this.token) google.script.run.logout({ token: this.token }, PUSH); try { localStorage.clear(); } catch (e) {} Object.assign(this, { token: '', D: null, O: null, logs: {}, buat: false, notif: false, memuat: false, f: kosong() }); },
+    async install() { if (!PROMPT) return; PROMPT.prompt(); await PROMPT.userChoice; PROMPT = null; this.pasang = false; },
+    async aktifNotif() {
+      try {
+        if (!window.Notification) return this.toast('iPhone: pasang dulu ke Layar Utama, lalu buka dari ikonnya.');
+        if (await Notification.requestPermission() !== 'granted') return this.toast('Izin notifikasi ditolak. Ubah di pengaturan HP.');
+        const sw = await navigator.serviceWorker.register('sw.js');
+        await navigator.serviceWorker.ready;
+        if (!firebase.apps.length) firebase.initializeApp(FIREBASE);
+        PUSH = await firebase.messaging().getToken({ vapidKey: VAPID, serviceWorkerRegistration: sw });
+        this.run('simpanPush', () => this.notif = true, null, PUSH);
+      } catch (e) { this.toast('Notifikasi gagal diaktifkan.'); }
+    },
+    nama(e) { const u = this.D.users.find(u => u.email === e); return u ? u.nama : e; },
+    warna(t) { return t.telat ? 'bg-red-100 text-red-700' : t.Status === 'Selesai' ? 'bg-green-100 text-green-700' : t.Status === 'Dikerjakan' ? 'bg-teal-100 text-teal-800' : t.Status === 'Batal' ? 'bg-slate-200' : 'bg-amber-100 text-amber-800'; },
+    tombol(t) {
+      const pic = t.Kepada === this.D.me.email, own = this.D.me.boss || t.Dari === this.D.me.email;
+      if (t.Status === 'Menunggu Diterima') return [...(pic ? ['terima', 'kembalikan'] : []), ...(own ? ['batal'] : [])];
+      if (t.Status === 'Dikerjakan') return pic ? ['update', 'selesai'] : [];
+      if (t.Status === 'Menunggu Verifikasi') return t.verif ? ['verifikasi', 'tolak'] : [];
+      return t.Status === 'Dikembalikan' && own ? ['kirimulang', 'batal'] : [];
+    },
+    pilih(id, j) { this.O = { id, j, p: 50, c: '' }; if (['terima', 'verifikasi', 'kirimulang'].includes(j)) this.kirim(); },
+    kirim() {
+      const x = this.O;
+      if (['kembalikan', 'update', 'selesai', 'tolak'].includes(x.j) && !x.c.trim()) return this.toast('Catatan wajib diisi.');
+      this.busy[x.id] = true; this.O = null;
+      this.run('aksi', r => { delete this.busy[x.id]; delete this.logs[x.id]; this.terima(r); this.toast('Tersimpan'); }, () => { delete this.busy[x.id]; this.muat(); }, x.id, x.j, x.c, x.p);
+    },
+    riwayat(id) { this.run('riwayat', r => this.logs[id] = r, null, id); },
+    semua() { this.f.kepada = this.f.kepada.length === this.calon.length ? [] : this.calon.map(u => u.email); this.mirips = []; },
+    tambah() { this.f.items.push({ tugas: '', deadline: this.f.items[this.f.items.length - 1].deadline }); },
+    simpan() {
+      if (!this.f.kepada.length) return this.toast('Pilih minimal satu penerima.');
+      this.kini = lokal(new Date());
+      if (this.f.items.some(x => x.deadline <= this.kini)) return this.toast('Deadline tidak boleh di waktu yang sudah lewat.');
+      this.mengirim = true;
+      const gagal = () => this.mengirim = false;
+      const kirim = () => this.run('buat', r => { this.mengirim = false; this.f = kosong(); this.mirips = []; this.buat = false; this.tab = 'serah'; this.terima(r); this.toast('Handover terkirim'); }, gagal, JSON.parse(JSON.stringify(this.f)));
+      if (this.mirips.length) return kirim();
+      this.run('mirip', m => { if (m.length) { this.mirips = m; this.mengirim = false; } else kirim(); }, gagal, this.f.items.map(x => x.tugas));
+    }
+  }
+}).mount('#app');
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); PROMPT = e; vm.pasang = true; });
+document.getElementById('boot').remove();
+</script>
+</body></html>
